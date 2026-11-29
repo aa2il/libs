@@ -38,6 +38,7 @@ class Memory_Monitor:
         self.process = psutil.Process(os.getpid())
         self.t0      = time.time()
         self.dt      = 0
+        self.mem_prev  = 0
         if fname:
             if sys.platform == "linux" or sys.platform == "linux2":
                 # linux
@@ -63,14 +64,18 @@ class Memory_Monitor:
 
     def take_snapshot(self,TXT='',VERBOSITY=0):
         mem = self.process.memory_info().rss / 1024**2
+        dm  = mem-self.mem_prev
         dt  = time.time() - self.t0
         dt2 = dt - self.dt
         self.dt = dt
         if VERBOSITY>0:
             print('MEMORY USAGE:',dt/60.,'min.\t',mem,'Mb\n')
         if self.LOG:
-            self.LOG.write('%8.1f,%8.1f,\t%8.1f\t: %s\n' % (dt,dt2,mem,TXT))
-            self.LOG.flush()        
+            self.LOG.write('%8.1f,%8.1f,\t%8.1f,\t%10.3f\t: %s\n' % (dt,dt2,mem,dm,TXT))
+            self.LOG.flush()
+
+        self.mem_prev=mem
+        return mem
 
 
 
