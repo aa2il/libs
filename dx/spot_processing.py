@@ -29,6 +29,7 @@ import xlrd
 from unidecode import unidecode
 from utilities import find_resource_file, error_trap,stack_trace
 import pandas as pd
+from time import perf_counter
 
 ################################################################################
 
@@ -45,6 +46,7 @@ class ChallengeData:
     def __init__(self,fname,DATA_DIR=None):
 
         # Init
+        t1 = perf_counter()
         self.dxccs=[]
         self.bands=[]
         self.slots=[]
@@ -151,6 +153,8 @@ class ChallengeData:
             
         # JBA - MEM??? - Try this
         del book
+        t2 = perf_counter()
+        print('CHALLENGE DATA Init: Elapsed time=',t2-t1,'sec')
 
     # Work through Challenge sheet
     def needed_challenge(self,dxcc,band,verbosity):

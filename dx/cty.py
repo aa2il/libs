@@ -16,11 +16,13 @@
 #import aiofiles
 import sys
 from utilities import error_trap
+from time import perf_counter
 
 # Function to load Country Information from plist file
 # http://www.country-files.com/cty/history.htm
 def load_cty(filename):
 #async def load_cty(filename):
+        t1 = perf_counter()
         try:
                 import plistlib
                 print('LOAD CTY: Reading',filename,'...')
@@ -29,11 +31,14 @@ def load_cty(filename):
                         country_list = plistlib.load(f)
                 #async with aiofiles.open(filename, 'rb') as f:
                 #         country_list = await plistlib.load(f)
-                return(country_list)
         except:
                 error_trap('Problem loading CTY file: fname='+filename,1)
                 #sys.exit(0)
-                return(False)
+                country_list=False
+        
+        t2 = perf_counter()
+        print('LOAD CTY: Elapsed time=',t2-t1,'sec')
+        return(country_list)
 
 
 ################################################################################

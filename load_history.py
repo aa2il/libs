@@ -54,6 +54,7 @@ Problem_Children=[]
 def load_history(history,DEBUG_CALL=None):
 
     # Init
+    t1 = time.perf_counter()
     COMMENT_CHARS=['#','!']
     HIST = OrderedDict()
     ALL_FIELDS=['name','state','sec','check','county','cwops',       \
@@ -106,6 +107,8 @@ def load_history(history,DEBUG_CALL=None):
 
     if fname=='master.csv':
         HIST= read_master_call_history(history)
+        t2 = time.perf_counter()
+        print('LOAD HISTORY csv: Elapsed time=',t2-t1,'sec')
         return HIST,history
 
     if ext=='.xlsx':
@@ -182,6 +185,8 @@ def load_history(history,DEBUG_CALL=None):
             print('Unknown spreadsheet - aborting')
             sys.exit(1)
 
+        t2 = time.perf_counter()
+        print('LOAD HISTORY xlsx: Elapsed time=',t2-t1,'sec')
         return HIST,history
 
     # There seems to be a lot of issues trying to use csv reader or pandas to
@@ -466,6 +471,8 @@ def load_history(history,DEBUG_CALL=None):
         print(HIST)
         sys.exit(0)
 
+    t2 = time.perf_counter()
+    print('LOAD HISTORY: Elapsed time=',t2-t1,'sec')
     return HIST,history
 
 
