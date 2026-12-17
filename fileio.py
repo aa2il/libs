@@ -979,54 +979,21 @@ class sdr_fileio:
 
             # Save wav data
             if self.WAVE_OUT:
-                # In Python3, this seemed to get a whole lot easier - or maybe I was just over thinking it!
-                if sys.version_info[0]==3:
-                    sc=32767.  #/4
-                    if self.nchan==1:
-                        # Convert singale channel data to ints - can't figure out how to write floats to wave?
-                        #xx = (sc*x.real).astype(np.int16)
-                        xx = (sc*limiter(x.real,1.)).astype(np.int16)
-                    else:
-                        # Interleave data - there probably is a better way but this seems to work
-                        #print('x=',x)
-                        xx = np.empty( 2*x.size, dtype=np.int16 )
-                        #xx[0::2] = sc*x.real
-                        #xx[1::2] = sc*x.imag
-                        xx[0::2] = sc*limiter(x.real,1.)
-                        xx[1::2] = sc*limiter(x.imag,1.)
-                        #print('xx=',xx)
-
-                    self.fp_wav.writeframes(xx)
-                    return
-
-                # Old Python 2 code - doesn't work quite right but good enough for now ...
-                
-                mask = 0xffffffff
-                #xx = np.int(32767*x.real) + 1j*np.int(32767*x.imag)                      # Doesn't work
-                sc=32767.
-                sc=sc/4
-                #sc=1
-                #sc=.1
-                #xx = np.int32(sc*x.real) + 1j*np.int32(sc*x.imag)                      # Works
-                xx = np.int16(sc*x.real) + 1j*np.int16(sc*x.imag)                      # Works
-
-                #print 'Should be saving wave data ...',x[0:5],xx[0:5]
-
-                #xx = np.maximum( np.minimum(x.real,1.) , -1. ) + 1j*np.maximum( np.minimum(x.imag,1.) , -1. )
-                
-                #packed = "".join((struct.pack('h', 32767.*item ) for item in x))
-                #packed = "".join((struct.pack('h', (32767.*item) & 0xffffffff ) for item in x))
-
-                #packed = "".join((struct.pack('h', 32767.*item ) for item in xx))
-                #print x
-
-                #print limits.shrt_max
-                #print xx
-
-                if self.nbytes==2:
-                    packed = "".join((struct.pack('h', item) for item in xx))   # Signed shorts (16-bits)
+                sc=32767.  #/4
+                if self.nchan==1:
+                    # Convert singale channel data to ints - can't figure out how to write floats to wave?
+                    #xx = (sc*x.real).astype(np.int16)
+                    xx = (sc*limiter(x.real,1.)).astype(np.int16)
                 else:
-                    packed = "".join((struct.pack('i', item) for item in xx))   # Signed ints (32-bits) doesnt work
-                
-                self.fp_wav.writeframes(packed)
- 
+                    # Interleave data - there probably is a better way but this seems to work
+                    #print('x=',x)
+                    xx = np.empty( 2*x.size, dtype=np.int16 )
+                    #xx[0::2] = sc*x.real
+                    #xx[1::2] = sc*x.imag
+                    xx[0::2] = sc*limiter(x.real,1.)
+                    xx[1::2] = sc*limiter(x.imag,1.)
+                    #print('xx=',xx)
+
+                self.fp_wav.writeframes(xx)
+                return
+

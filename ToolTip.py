@@ -2,7 +2,7 @@
 ############################################################################################
 #
 # Tool tip - J.B.Attili 
-# Copyright (C) 2019-25 by Joseph B. Attili, joe DOT aa2il AT gmail DOT com
+# Copyright (C) 2019-2026 by Joseph B. Attili, joe DOT aa2il AT gmail DOT com
 #
 # I am not sure where the original for this came from.  If you recognize this code,
 # please email me so I can give proper attribution.  Not even sure why this is even here now?!
@@ -15,10 +15,7 @@
 ############################################################################################
 
 import sys
-if sys.version_info[0]==3:
-    from tkinter import *
-else:
-    from Tkinter import *
+from tkinter import *
 
 ############################################################################################
 

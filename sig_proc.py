@@ -1,7 +1,7 @@
 #######################################################################################
 #
 # Signal Processing - Rev 1.0
-# Copyright (C) 2021-5 by Joseph B. Attili, joe DOT aa2il AT gmail DOT com
+# Copyright (C) 2021-6 by Joseph B. Attili, joe DOT aa2il AT gmail DOT com
 #
 # Various routines/objects related to sig processing, demodulation and digital receivers
 #
@@ -24,10 +24,7 @@ import scipy.signal as signal
 import sys
 from math import gcd
 import time
-if sys.version_info[0]==3:
-    import queue
-else:
-    import Queue
+import queue
 import multiprocessing as mp
 from utilities import error_trap
 import threading
@@ -386,10 +383,7 @@ class ring_buffer2:
 
         # Allocate the buffer & init pointers
         self.tag    = tag
-        if sys.version_info[0]==3:
-            self.buf    = queue.Queue(maxsize=n)
-        else:
-            self.buf    = Queue.Queue(maxsize=n)
+        self.buf    = queue.Queue(maxsize=n)
         self.size   = n       # Size of the buffer
         self.nsamps = 0       # Counter of no. samples aailable
         self.block  = block   # If true, block on over/underflows
